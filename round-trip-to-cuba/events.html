@@ -1,36 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
-<title>RTC measurement</title></head><body><script>
-(() => {
-  const portal='https://portal.shoonyadance.com', web='https://workshops.shoonyadance.com'
-  const allowed=()=>document.cookie.split('; ').includes('rtc_meta_v1=yes')
-  if(location.origin!==web||window===parent||!allowed()||location.search||location.hash)return
-  const id='1166075032499925'
-  function fbq(){if(fbq.callMethod) fbq.callMethod.apply(fbq,arguments);else fbq.queue.push(arguments)}
-  fbq.queue=[];fbq.push=fbq;fbq.loaded=true;fbq.version='2.0';window.fbq=window._fbq=fbq
-  fbq('set','autoConfig',false,id);fbq('init',id)
-  const js=document.createElement('script');js.src='https://connect.facebook.net/en_US/fbevents.js';js.async=true
-  document.head.append(js)
-  addEventListener('message',e=>{
-    if(e.source!==parent||!allowed())return
-    const {event,receipt,value}=e.data||{}
-    const info={content_name:'Round Trip to Cuba',content_ids:['rtc2027']}
-    if(e.origin===web){
-      if(event==='ViewContent')fbq('trackSingle',id,event,info)
-      if(event==='RegisterClick')fbq('trackSingleCustom',id,event,info)
-    }
-    if(e.origin!==portal)return
-    if(event==='InitiateCheckout')fbq('trackSingle',id,event,info)
-    if(event!=='Purchase'||typeof receipt!=='string'||!/^[a-f0-9]{32}$/.test(receipt)||!Number.isFinite(value)||value<=0)return
-    const key='rtc-purchase-'+receipt
-    try {
-      for (const k of Object.keys(localStorage)) {
-        if (k.startsWith('rtc-purchase-') && Number(localStorage.getItem(k))<=Date.now()) localStorage.removeItem(k)
-      }
-      if(Number(localStorage.getItem(key))>Date.now())return
-      localStorage.setItem(key,String(Date.now()+30*86400000))
-    } catch {return}
-    fbq('trackSingle',id,'Purchase',{...info,currency:'EUR',value},{eventID:receipt})
-  })
-  parent.postMessage('rtc-ready','*') // Readiness only. Incoming messages require an exact origin and parent.
-})()
-</script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<title>Shoonya · Cookie choices</title>
+<style>
+body{margin:0;font:15px/1.45 system-ui;color:#241732}aside{padding:12px;background:#f6f1fd;border:1px solid #a191b9;border-radius:12px}
+button{font:600 14px system-ui;color:white;background:#382051;border:none;border-radius:7px;padding:10px 13px;cursor:pointer}
+label{display:block;padding:7px 0}p{margin:6px 0}button+button{margin-left:8px}a{color:inherit}input{accent-color:#382051}
+</style></head>
+<body><main></main><script src="/round-trip-to-cuba/choices.js"></script></body></html>
