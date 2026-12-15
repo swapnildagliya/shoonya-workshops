@@ -879,5 +879,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* FAQ accordion — height-eased toggle (replaces native <details>) */
 (function(){[].forEach.call(document.querySelectorAll('.faq-q'),function(b){b.addEventListener('click',function(){var f=b.closest('.faq'),open=f.getAttribute('data-open')==='1';f.setAttribute('data-open',open?'0':'1');b.setAttribute('aria-expanded',open?'false':'true');});});})();
 </script>
+<script defer src="/round-trip-to-cuba/measure.js"></script>
 </body>
 </html>
