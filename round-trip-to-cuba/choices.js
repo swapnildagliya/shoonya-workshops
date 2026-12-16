@@ -60,6 +60,8 @@
    const flags=choice()
    if(!flags||read('blocked'))return
    const {event,receipt,value}=data
+   if(origin===web&&kind==='rtc'&&event==='ViewContent'&&flags.includes('a'))
+     parent.postMessage('rtc-statistics-allowed',web)
    if(event==='Purchase'){
      if(!/^[a-f0-9]{32}$/.test(receipt)||!Number.isFinite(value)||value<=0)return
      const key='sd-paid-'+receipt
