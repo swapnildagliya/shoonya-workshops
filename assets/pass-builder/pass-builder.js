@@ -348,7 +348,7 @@
     var dateFmt = new Intl.DateTimeFormat(LANG === 'nl' ? 'nl-BE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
     function when(s) { return whenOf(dateFmt, s); }
     function chosen() { return sessions.filter(function (s) { return selected[s.serial]; }); }
-    function href() { return app + '/register/event/' + encodeURIComponent(slug) + '?items=' + chosen().map(function (s) { return encodeURIComponent(s.serial); }).join(','); }
+    function href() { return app + '/register/event/' + encodeURIComponent(slug) + '?items=' + chosen().map(function (s) { return encodeURIComponent(s.serial); }).join(',') + '&lang=' + LANG; }
 
     // the member condition is the page's own sentence, never ours (D-092 + D-094)
     var notesSrc = document.querySelector('#pricing .price-notes'), condText = '', restNode = null;
@@ -520,7 +520,7 @@
     function chosen() { return sessions.filter(function (s) { return selected[s.serial]; }); }
     function idParam() { return idRaw.trim() ? '&shoonya_id=' + encodeURIComponent(idRaw) : ''; }
     function itemsOf(list) { return list.map(function (s) { return encodeURIComponent(s.serial); }).join(','); }
-    function href() { return app + '/register/event/' + encodeURIComponent(slug) + '?items=' + itemsOf(chosen()) + idParam(); }
+    function href() { return app + '/register/event/' + encodeURIComponent(slug) + '?items=' + itemsOf(chosen()) + idParam() + '&lang=' + LANG; }
     function keyNow() { return itemsOf(chosen()) + '|' + idRaw; }
 
     /* ---- rows ---- */
