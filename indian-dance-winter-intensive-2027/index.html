@@ -148,9 +148,9 @@
 .skip-link:focus{left:8px;top:8px;outline:2px solid #fff;outline-offset:2px}
 
 :root{
-  --bone:#F4F1EB; --card:#FBFAF7; --ink:#15131A; --ink-2:#5C5860; --ink-3:#8A858E;
+  --bone:#F4F1EB; --card:#FBFAF7; --ink:#15131A; --ink-2:#5C5860; --ink-3:#635D67;
   --hair:rgba(21,19,26,.13); --hair-2:rgba(21,19,26,.22);
-  --saffron:#D9651F; --saffron-tint:rgba(217,101,31,.07);
+  --saffron:#D9651F; --schedule-ink:#99420F; --pb-accent:var(--schedule-ink); --saffron-tint:rgba(217,101,31,.07);
   /* D-037 system ease — scroll/decorative + UI; no bounce/elastic */
   --ease:cubic-bezier(0.22,0.61,0.36,1);
 }
@@ -371,6 +371,13 @@ footer{ background:var(--bone); padding:56px 0; border-top:1px solid var(--hair)
   .reveal{ opacity:1; transform:none; } .media>img{ opacity:1; filter:none; transform:none; }
   .regbar{ transform:none; display:none; }
 }
+
+.cta .btn-primary{background:var(--schedule-ink);border-color:var(--bone)}
+.more-date,.ey b,.prow .s-day,.teach-role,.price-notes a,.faq-a a,.nav .brand b,.feat .sub,.price-row .save{color:var(--schedule-ink)}
+.prow .badge,.btn-primary:hover{background:var(--schedule-ink);color:white}
+.prow .s-day,.stage .cap,.stage-credit,.prow .badge{font-size:12px}
+.price-notes a,.cta-card .idline a,.faq-a a,main p a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+.stage:focus-visible{outline:3px solid var(--schedule-ink);outline-offset:4px}
 </style>
 <link rel="stylesheet" href="/assets/pass-builder/pass-builder.css">
 <script src="https://links.shoonyadance.com/sdc-nav-sub.js" defer></script>
@@ -393,7 +400,7 @@ footer{ background:var(--bone); padding:56px 0; border-top:1px solid var(--hair)
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="ey fade" data-seq="0">Shoonya Dance Centre · Gent · 22–24 <b>January 2027</b></p>
+      <p class="ey fade" data-seq="0">Shoonya Dance Centre · Studio Ananta, Ananta 2 &amp; Aakash · Ghent · 22–24 <b>January 2027</b></p>
       <h1 id="heroTitle"><span class="w">Indian</span> <span class="w">Dance</span><br><span class="w it sf">Winter Intensive</span></h1>
       <p class="lede fade" data-seq="1">A winter weekend full of Indian dance: harvest joy from Punjab, Garba’s circle, the grace of semi-classical. Dance it with Swapnil Dagliya.</p>
       <div class="hmeta facts fade" data-seq="2">Fri 18:30 → Sun 16:00 · Single session from €35 · Full weekend €160</div>
@@ -438,7 +445,7 @@ footer{ background:var(--bone); padding:56px 0; border-top:1px solid var(--hair)
       </div>
       <div class="teach-tags"><span>Bhangra</span><span>Jhoomar</span><span>Garba</span><span>Khoriya</span><span>Semi-Classical</span><span>Kathak</span></div>
     </div>
-  <div class="stage reveal" aria-label="Swapnil Dagliya on stage">
+  <div class="stage reveal" role="region" tabindex="0" aria-label="Swapnil Dagliya on stage">
       <figure><div class="media frame tactile"><img src="img/stage-gentse-feesten-44.jpg" alt="Swapnil Dagliya leading the crowd at Gentse Feesten 2026" loading="lazy"></div><figcaption class="cap"><span>Leading the crowd · Gentse Feesten 2026</span></figcaption></figure>
       <figure><div class="media frame tactile"><img src="img/stage-ntgent-bhangra.jpg" alt="Swapnil Dagliya dancing Bhangra and Jhoomar on stage at NTGent, 2024" loading="lazy"></div><figcaption class="cap"><span>Bhangra &amp; Jhoomar · NTGent 2024</span></figcaption></figure>
       <figure><div class="media frame tactile"><img src="img/stage-semi-classical.jpg" alt="Swapnil Dagliya in a semi-classical pose, arms raised in mudra" loading="lazy"></div><figcaption class="cap"><span>Semi-Classical</span></figcaption></figure>
@@ -476,7 +483,7 @@ footer{ background:var(--bone); padding:56px 0; border-top:1px solid var(--hair)
           <p>Book individual sessions or the full pass through the Shoonya registration form.</p>
           <a class="btn btn-primary" data-reg>Register now</a>
           <p class="idline">First time? <a data-sid target="_blank" rel="noopener">Create a Shoonya ID →</a> (required to register)</p>
-          <p class="addr">Shoonya Dance Centre · Stapelplein 41 · 9000 Gent</p>
+          <p class="addr">Shoonya Dance Centre · Studio Ananta, Ananta 2 &amp; Aakash · Ghent<br>Stapelplein 41 · 9000 Gent</p>
         </div>
       </div>
     </div>
@@ -527,7 +534,7 @@ footer{ background:var(--bone); padding:56px 0; border-top:1px solid var(--hair)
   </div>
 </footer>
 
-<div class="regbar" id="regbar" aria-hidden="true">
+<div class="regbar" id="regbar" inert aria-hidden="true">
   <div class="regbar-in">
     <div class="regbar-info"><span class="regbar-title">Indian Dance Winter Intensive</span><span class="regbar-price">from €35</span></div>
     <div class="regbar-actions">
@@ -548,6 +555,8 @@ footer{ background:var(--bone); padding:56px 0; border-top:1px solid var(--hair)
   $$('[data-reg]').forEach(function(a){ a.setAttribute('href',REG); a.setAttribute('target','_blank'); a.setAttribute('rel','noopener'); });
   $$('[data-sid]').forEach(function(a){ a.setAttribute('href',SID); });
 
+  // Public room assignments for the five January 2027 sessions.
+  var sessionRooms={'Bhangra &amp; Jhoomar':'Ananta','Indian Semi-Classical':'Ananta 2','Group Choreography':'Aakash','Garba &amp; Dandiya Raas':'Aakash','Khoriya':'Aakash'};
   var SESS=[
     ['Fri · 22 Jan','Bhangra &amp; Jhoomar','Punjab · choreography','€40','bhangra-jhoomar.jpg','50% 30%',null,"The dance of a good harvest and a full heart — all bounce and all grin. You feel it in your chest before your feet catch up. Where Bhangra jumps, Jhoomar sways — the name means exactly that, from jhum, to sway. Slower and softer, circling the drum, but the same harvest and the same joy. We build the Bhangra foundations first, then take them into a Bhangra and Jhoomar choreography.",'18:30–21:30'],
     ['Sat · 23 Jan','Indian Semi-Classical','Technique · teentaal','€40','semi-classical.jpg','50% 25%',null,"Where rhythm turns to devotion — the body still and graceful, the whole story carried in the eyes and the hands, riding the teentaal.",'10:00–13:00'],
@@ -560,7 +569,7 @@ footer{ background:var(--bone); padding:56px 0; border-top:1px solid var(--hair)
     var row=document.createElement('div'); row.className='prow';
     row.innerHTML='<div class="prow-main"><div class="num">0'+(i+1)+'</div>'+
       '<div class="media thumb"><img alt="'+s[1]+'" loading="lazy"></div>'+
-      '<div><div class="s-day">'+s[0]+'</div><div class="s-name">'+s[1]+(s[6]?' <span class="badge">'+s[6]+'</span>':'')+'</div><div class="s-sub">'+s[2]+'</div></div>'+
+      '<div><div class="s-day">'+s[0]+'</div><div class="s-name">'+s[1]+(s[6]?' <span class="badge">'+s[6]+'</span>':'')+'</div><div class="s-sub">'+s[2]+'</div>'+(sessionRooms[s[1]]?'<div class="s-sub">Studio '+sessionRooms[s[1]]+'</div>':'')+'</div>'+
       '<div class="s-price">'+s[3]+'</div><div class="chev">+</div></div>'+
       '<div class="prow-detail"><div><p class="prow-desc">'+s[7]+'<span class="tm">'+s[8]+'</span></p></div></div>';
     var img=$('img',row); img.src=IMG+s[4]; img.style.objectPosition=s[5]; watch(img);
@@ -599,7 +608,7 @@ footer{ background:var(--bone); padding:56px 0; border-top:1px solid var(--hair)
     var footerTop = footer.getBoundingClientRect().top + scrollY;
     var footerVisible = (scrollY + innerHeight) >= footerTop + 8;
     var s = scrollY > innerHeight*0.85 && !footerVisible;
-    regbar.classList.toggle('show', s); regbar.setAttribute('aria-hidden', s?'false':'true');
+    regbar.inert=!s; regbar.classList.toggle('show', s); regbar.setAttribute('aria-hidden', s?'false':'true');
   }
   addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll,{passive:true}); onScroll();
 
