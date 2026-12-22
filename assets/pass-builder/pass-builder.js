@@ -24,6 +24,7 @@
       finalNote: 'Final price confirmed at checkout.',
       quoteFailed: 'Price shown at checkout.',
       full: 'Full',
+      past: 'Past',
       partner: 'Register together with your partner',
       added: '{name} added',
       removed: '{name} removed',
@@ -62,6 +63,7 @@
       finalNote: 'De definitieve prijs zie je bij het afrekenen.',
       quoteFailed: 'De prijs zie je bij het afrekenen.',
       full: 'Volzet',
+      past: 'Afgelopen',
       partner: 'Schrijf je samen met je partner in',
       added: '{name} toegevoegd',
       removed: '{name} verwijderd',
@@ -114,6 +116,9 @@
   function quoteURL(api, slug) { return api + '/api/events/' + encodeURIComponent(slug) + '/quote'; }
   function quoteBody(list, idRaw) { var b = { items: list.map(function (s) { return s.serial; }) }; if (idRaw && String(idRaw).trim()) b.shoonya_id = idRaw; return b; }
   // start/end can be null: show the day only, never 'null–null'
+  // A session dated before today (Brussels) is over, not full: say so.
+  var TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  function isPast(s) { return !!s.date && s.date < TODAY; }
   function whenOf(fmt, s) { var d = fmt.format(new Date(s.date + 'T12:00:00')); return (s.start && s.end) ? d + ' · ' + s.start + '–' + s.end : d; }
   function startKey(s) { return s.date + (s.start || ''); }
 
@@ -373,7 +378,7 @@
       if (s.partner_compulsory) mid.appendChild(el('span', 'pb-sub', S.partner));
       var price = el('span', 'pb-price');
       b.appendChild(box); b.appendChild(mid); b.appendChild(price);
-      if (s.available === false) { b.disabled = true; price.textContent = S.full; }
+      if (s.available === false || isPast(s)) { b.disabled = true; price.textContent = isPast(s) ? S.past : S.full; }
       else b.addEventListener('click', function () { toggle(s); });
       cards[s.serial] = { b: b, price: price };
       list.appendChild(b);
@@ -397,7 +402,7 @@
     if (restNode && restNode.textContent.trim()) { restNode.className = 'pb-notes'; host.appendChild(restNode); }
 
     function refreshPrices() {
-      sessions.forEach(function (s) { if (s.available !== false) cards[s.serial].price.textContent = eur(member ? s.member_price : s.price); });
+      sessions.forEach(function (s) { if (s.available !== false && !isPast(s)) cards[s.serial].price.textContent = eur(member ? s.member_price : s.price); });
     }
     function render() {
       var n = chosen().length;
@@ -479,7 +484,7 @@
 
     var dateFmt = new Intl.DateTimeFormat(LANG === 'nl' ? 'nl-BE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
     function when(s) { return whenOf(dateFmt, s).replace(',', ''); }
-    function avail(s) { return s.available !== false; }
+    function avail(s) { return s.available !== false && !isPast(s); }
 
     // passes: identified by key, else by the SET of sessions they cover (never by display name)
     function passKind(p) {
@@ -548,9 +553,10 @@
       if (s.partner_compulsory) textDiv.appendChild(el('div', 'pb-sub', S.partner));
       var passNote = null;
       if (!avail(s)) {
-        pick.setAttribute('aria-disabled', 'true'); pick.tabIndex = -1; row.setAttribute('data-soldout', '1'); priceEl.textContent = S.full; priceEl.classList.add('pb-full');
+        pick.setAttribute('aria-disabled', 'true'); pick.tabIndex = -1; row.setAttribute('data-soldout', '1'); priceEl.textContent = isPast(s) ? S.past : S.full; priceEl.classList.add('pb-full');
+        if (isPast(s)) row.setAttribute('data-past', '1');
         var hit = passes.filter(function (x) { return x.covered.indexOf(s.serial) >= 0; });
-        if (hit.length) { passNote = el('div', 'pb-sub pb-passgone', fill(S.soldPass, { passes: hit.map(function (x) { return passName(x); }).join(', ') })); textDiv.appendChild(passNote); }
+        if (hit.length && !isPast(s)) { passNote = el('div', 'pb-sub pb-passgone', fill(S.soldPass, { passes: hit.map(function (x) { return passName(x); }).join(', ') })); textDiv.appendChild(passNote); }
       }
       ui[s.serial] = { pick: pick, price: priceEl, row: row, det: det, detail: detail };
       // one capture listener owns every click in the row, so the page's own toggle on .prow-main never double-fires
