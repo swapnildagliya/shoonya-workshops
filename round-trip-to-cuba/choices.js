@@ -28,7 +28,11 @@
    const link=document.createElement('a');link.href=portal+'/privacy-policy';link.target='_blank';link.rel='noreferrer'
    link.textContent=say('Privacy and contact','Privacy en contact')
    details.append(summary,say('Selected providers receive IP and browser information, identifiers, activity and paid amounts. Meta can match ads to your account. Processing outside the EEA is possible. No form fields or card details. Shoonya stores your choice and booking attribution for 30 days, server matching data up to 24 hours. Declining stops future measurement. ','Gekozen diensten ontvangen IP- en browsergegevens, identificatoren, activiteit en betaalde bedragen. Meta kan advertenties aan je account koppelen. Verwerking buiten de EER is mogelijk. Geen formuliervelden of kaartgegevens. Shoonya bewaart keuze en boekingstoewijzing 30 dagen en servergegevens voor matching maximaal 24 uur. Weigeren stopt toekomstige meting. '),link)
-   box.append(details,button(say('Decline','Weigeren'),()=>decide('')),button(say('Save choices','Keuze bewaren'),()=>decide((options.a.checked?'a':'')+(options.m.checked?'m':''))))
+   const actions=document.createElement('div');actions.className='actions'
+   actions.append(button(say('Decline','Weigeren'),()=>decide('')))
+   if(kind==='rtc')actions.append(button(say('Accept all','Alles aanvaarden'),()=>decide('am')))
+   actions.append(button(say('Save choices','Keuze bewaren'),()=>decide((options.a.checked?'a':'')+(options.m.checked?'m':''))))
+   box.append(details,actions)
    ui.replaceChildren(box)
  }
  async function decide(flags){
