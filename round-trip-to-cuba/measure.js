@@ -1,6 +1,9 @@
 // Public RTC page. The iframe never receives the page URL or referrer.
 (() => {
   if (location.origin !== 'https://workshops.shoonyadance.com') return
+  // Ordinary visitors get no cookie box and no tracking. The portal's privacy
+  // policy and registration form link here with #cookie-choice to change a choice.
+  if (location.hash !== '#cookie-choice') return
   const f = document.createElement('iframe')
   f.title = document.documentElement.lang.startsWith('nl') ? 'Cookiekeuze' : 'Cookie choices'
   f.style.cssText='border:none;position:fixed;left:12px;bottom:6rem;z-index:2147483600;max-width:calc(100vw - 24px);max-height:60vh;width:390px;height:0'
